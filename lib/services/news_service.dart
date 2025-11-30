@@ -6,11 +6,17 @@ class NewsService {
   final String _apiKey = '28f8fddbbcaa4214a1e17dcda5b028d6';
   final String _baseUrl = 'https://newsapi.org/v2';
 
-  Future<List<Article>> fetchTopHeadlines() async {
+  Future<List<Article>> fetchTopHeadlines({
+    String country = 'us',
+    String category = 'general',
+    String? query,
+  }) async {
     final Uri uri = Uri.parse('$_baseUrl/top-headlines').replace(
       queryParameters: {
-        'country': 'us',
+        'country': country,
+        'category': category,
         'apiKey': _apiKey,
+        if (query != null && query.isNotEmpty) 'q': query,
       },
     );
 

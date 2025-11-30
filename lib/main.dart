@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'providers/news_provider.dart';
 import 'screens/home_screen.dart';
@@ -16,15 +16,23 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => NewsProvider()),
       ],
-      child: MaterialApp(
+      child: const CupertinoApp(
         title: 'News App',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-          // Using a clean font style often looks better for news
-          fontFamily: 'Roboto',
+        theme: CupertinoThemeData(
+          primaryColor: Color(0xFF1F2B5B),
+          barBackgroundColor: Color(0xFF1F2B5B),
+          scaffoldBackgroundColor: CupertinoColors.systemGroupedBackground,
+          textTheme: CupertinoTextThemeData(
+            navTitleTextStyle: TextStyle(
+              color: CupertinoColors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              fontFamily: 'Roboto',
+            ),
+          ),
         ),
-        home: const HomeScreen(),
+        home: HomeScreen(),
       ),
     );
   }
